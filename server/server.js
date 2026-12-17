@@ -46,23 +46,54 @@ app.use((err, req, res, next) => {
 
 // Connect to MongoDB, then start server
 const startServer = async () => {
+  let stage = 'CLIENT_ORIGIN validation';
+
   try {
-    if (production && (!clientOrigin || !clientOrigin.startsWith('https://') ||
-        new URL(clientOrigin).origin !== clientOrigin)) {
+    if (
+      production &&
+      (
+        !clientOrigin ||
+        !clientOrigin.startsWith('https://') ||
+        new URL(clientOrigin).origin !== clientOrigin
+      )
+    ) {
       throw new Error('Invalid CLIENT_ORIGIN');
     }
-    if (!process.env.JWT_SECRET?.trim()) throw new Error('JWT_SECRET required');
+
+    console.log('CLIENT_ORIGIN validation passed');
+
+    stage = 'JWT_SECRET validation';
+
+    if (!process.env.JWT_SECRET?.trim()) {
+      throw new Error('JWT_SECRET required');
+    }
+
+    console.log('JWT_SECRET validation passed');
+
+    stage = 'MongoDB connection';
+
+    if (!process.env.MONGO_URI?.trim()) {
+      throw new Error('MONGO_URI required');
+    }
+
     await connectDB();
 
-    app.listen(PORT, () => {
+    console.log('MongoDB connected successfully');
+
+    stage = 'Server startup';
+
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server running on port ${PORT}`);
     });
+
   } catch (err) {
-    console.error('Startup failed. Check CLIENT_ORIGIN, JWT_SECRET and MongoDB connectivity.');
+    console.error('Startup failed at:', stage);
+    console.error('Error type:', err.name);
+    console.error('Error code:', err.code || 'N/A');
+
     process.exit(1);
   }
 };
-
 if (require.main === module) startServer();
 
 module.exports = app;
