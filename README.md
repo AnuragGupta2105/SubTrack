@@ -266,17 +266,40 @@ The application has been deployed using Vercel, Render and MongoDB Atlas. The fo
 - JWTs expire after seven days. The client stores the token in sessionStorage, which is accessible to same-origin JavaScript. Sign-out removes the local copy without revoking the issued token. Passwords are never persisted by the client.
 - Spending represents recurring estimates based on entered subscriptions. Renewal dates are user-maintained. No payment history or bank transactions are imported.
 
-## Screenshot placeholders
+## Application Screenshots
 
-Use a demonstration account. Remove personal information, credentials and real subscription details before publishing images.
+### Login
 
-| View | Capture to include |
-| --- | --- |
-| Login and registration | Empty forms and a validation message |<img width="1507" height="806" alt="image" src="https://github.com/user-attachments/assets/71d79442-2678-4887-bd41-a6e9b7fba126" /><img width="1906" height="870" alt="image" src="https://github.com/user-attachments/assets/498af642-f656-4edf-bfea-36d1916f58c0" />
-| Dashboard | Summary cards, category chart and cost comparison |<img width="1911" height="901" alt="image" src="https://github.com/user-attachments/assets/31279007-1121-444e-879a-d6f1ccdbbad0" />
-| Subscriptions | Filters, status badges and editor |<img width="1892" height="962" alt="image" src="https://github.com/user-attachments/assets/ed136cd8-267b-487e-b5d3-07ad3c9bfc12" />
-| Renewals | Due-today and upcoming entries |<img width="1912" height="913" alt="image" src="https://github.com/user-attachments/assets/f612bd46-f501-4900-a7fe-927490c20923" />
-| Mobile | Compact subscription list and bottom navigation |<img width="445" height="817" alt="image" src="https://github.com/user-attachments/assets/9fb22584-863d-4c37-8154-747aeebe247a" />
+![SubTrack Login](https://github.com/user-attachments/assets/71d79442-2678-4887-bd41-a6e9b7fba126)
+
+### Registration
+
+![SubTrack Registration](https://github.com/user-attachments/assets/498af642-f656-4edf-bfea-36d1916f58c0)
+
+### Dashboard
+
+Monthly and annual spending overview, category distribution, subscription costs and upcoming renewals.
+
+![SubTrack Dashboard](https://github.com/user-attachments/assets/31279007-1121-444e-879a-d6f1ccdbbad0)
+
+### Subscription Management
+
+Create, edit, delete, search, filter and manage recurring subscriptions.
+
+![SubTrack Subscriptions](https://github.com/user-attachments/assets/ed136cd8-267b-487e-b5d3-07ad3c9bfc12)
+
+### Upcoming Renewals
+
+Track upcoming subscription renewal dates and expenses.
+
+![SubTrack Renewals](https://github.com/user-attachments/assets/f612bd46-f501-4900-a7fe-927490c20923)
+
+### Mobile Responsive Interface
+
+A responsive interface designed for desktop and mobile devices.
+
+<img src="https://github.com/user-attachments/assets/9fb22584-863d-4c37-8154-747aeebe247a" alt="SubTrack Mobile Interface" width="350" />
+
 
 
 ## Code0 development experience
