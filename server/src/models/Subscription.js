@@ -50,9 +50,8 @@ const subscriptionSchema = new mongoose.Schema({
 });
 
 // Update timestamp on save/update
-subscriptionSchema.pre('save', function(next) {
+subscriptionSchema.pre('save', function() {
   this.updatedAt = Date.now();
-  next();
 });
 
 // Indexes for efficient queries

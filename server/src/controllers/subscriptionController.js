@@ -1,11 +1,18 @@
+
 const Subscription = require('../models/Subscription');
 const asyncHandler = require('../utils/asyncHandler');
 
 // Sum in annual paise before rounding monthly amounts.
-const annualPaise = (amount, cycle) => Math.round(amount * 100) * (cycle === 'monthly' ? 12 : 1);
+const annualPaise = (amount, cycle) =>
+  Math.round(amount * 100) * (cycle === 'monthly' ? 12 : 1);
+
 const monthlyINR = paise => Math.round(paise / 12) / 100;
-const getMonthlyEquivalent = (amount, cycle) => monthlyINR(annualPaise(amount, cycle));
-const getAnnualEquivalent = (amount, cycle) => annualPaise(amount, cycle) / 100;
+
+const getMonthlyEquivalent = (amount, cycle) =>
+  monthlyINR(annualPaise(amount, cycle));
+
+const getAnnualEquivalent = (amount, cycle) =>
+  annualPaise(amount, cycle) / 100;
 
 /**
  * GET /api/subscriptions
@@ -20,20 +27,28 @@ const getSubscriptions = asyncHandler(async (req, res) => {
   const filter = { user: userId };
 
   if (search) {
-    filter.name = { $regex: search.replace(/[.*+?^$()|[\]\\]/g, '\\$&'), $options: 'i' };
+    filter.name = {
+      $regex: search.replace(/[.*+?^$()|[\]\\]/g, '\\$&'),
+      $options: 'i'
+    };
   }
+
   if (category) {
     filter.category = category;
   }
+
   if (billingCycle) {
-    filter.billingCycle = billingCycle === 'yearly' ? 'annual' : billingCycle;
+    filter.billingCycle =
+      billingCycle === 'yearly' ? 'annual' : billingCycle;
   }
+
   if (isActive !== undefined) {
     filter.isActive = isActive === 'true';
   }
 
   // Build sort
   let sortOption = { createdAt: -1 };
+
   if (sort) {
     const [field, order] = sort.split(':');
     sortOption = { [field]: order === 'asc' ? 1 : -1 };
@@ -57,7 +72,14 @@ const getSubscriptions = asyncHandler(async (req, res) => {
  * Body: { name, category, amount, billingCycle, nextRenewalDate, notes? }
  */
 const createSubscription = asyncHandler(async (req, res) => {
-  const { name, category, amount, billingCycle, nextRenewalDate, notes } = req.body;
+  const {
+    name,
+    category,
+    amount,
+    billingCycle,
+    nextRenewalDate,
+    notes
+  } = req.body;
 
   const subscription = new Subscription({
     user: req.user._id,
@@ -73,8 +95,16 @@ const createSubscription = asyncHandler(async (req, res) => {
   await subscription.save();
 
   const saved = subscription.toObject();
-  saved.monthlyEquivalent = getMonthlyEquivalent(saved.amount, saved.billingCycle);
-  saved.annualEquivalent = getAnnualEquivalent(saved.amount, saved.billingCycle);
+
+  saved.monthlyEquivalent = getMonthlyEquivalent(
+    saved.amount,
+    saved.billingCycle
+  );
+
+  saved.annualEquivalent = getAnnualEquivalent(
+    saved.amount,
+    saved.billingCycle
+  );
 
   res.status(201).json(saved);
 });
@@ -90,12 +120,22 @@ const getSubscriptionById = asyncHandler(async (req, res) => {
   });
 
   if (!subscription) {
-    return res.status(404).json({ error: 'Subscription not found' });
+    return res.status(404).json({
+      error: 'Subscription not found'
+    });
   }
 
   const result = subscription.toObject();
-  result.monthlyEquivalent = getMonthlyEquivalent(result.amount, result.billingCycle);
-  result.annualEquivalent = getAnnualEquivalent(result.amount, result.billingCycle);
+
+  result.monthlyEquivalent = getMonthlyEquivalent(
+    result.amount,
+    result.billingCycle
+  );
+
+  result.annualEquivalent = getAnnualEquivalent(
+    result.amount,
+    result.billingCycle
+  );
 
   res.json(result);
 });
@@ -105,21 +145,42 @@ const getSubscriptionById = asyncHandler(async (req, res) => {
  * Update a subscription (partial update allowed)
  */
 const updateSubscription = asyncHandler(async (req, res) => {
-  const updates = { ...req.body, updatedAt: new Date() };
+  const updates = {
+    ...req.body,
+    updatedAt: new Date()
+  };
 
   const subscription = await Subscription.findOneAndUpdate(
-    { _id: req.params.id, user: req.user._id },
-    { $set: updates },
-    { new: true, runValidators: true }
+    {
+      _id: req.params.id,
+      user: req.user._id
+    },
+    {
+      $set: updates
+    },
+    {
+      returnDocument: 'after',
+      runValidators: true
+    }
   );
 
   if (!subscription) {
-    return res.status(404).json({ error: 'Subscription not found' });
+    return res.status(404).json({
+      error: 'Subscription not found'
+    });
   }
 
   const result = subscription.toObject();
-  result.monthlyEquivalent = getMonthlyEquivalent(result.amount, result.billingCycle);
-  result.annualEquivalent = getAnnualEquivalent(result.amount, result.billingCycle);
+
+  result.monthlyEquivalent = getMonthlyEquivalent(
+    result.amount,
+    result.billingCycle
+  );
+
+  result.annualEquivalent = getAnnualEquivalent(
+    result.amount,
+    result.billingCycle
+  );
 
   res.json(result);
 });
@@ -135,10 +196,14 @@ const deleteSubscription = asyncHandler(async (req, res) => {
   });
 
   if (!subscription) {
-    return res.status(404).json({ error: 'Subscription not found' });
+    return res.status(404).json({
+      error: 'Subscription not found'
+    });
   }
 
-  res.json({ message: 'Subscription deleted successfully' });
+  res.json({
+    message: 'Subscription deleted successfully'
+  });
 });
 
 /**
@@ -148,17 +213,28 @@ const deleteSubscription = asyncHandler(async (req, res) => {
 const getStats = asyncHandler(async (req, res) => {
   const userId = req.user._id;
 
-  const subscriptions = await Subscription.find({ user: userId, isActive: true });
+  const subscriptions = await Subscription.find({
+    user: userId,
+    isActive: true
+  });
 
   let total = 0;
   const categoryBreakdown = Object.create(null);
+
   for (const sub of subscriptions) {
     const cost = annualPaise(sub.amount, sub.billingCycle);
+
     total += cost;
-    const group = categoryBreakdown[sub.category] ??= { annual: 0, count: 0 };
+
+    const group = categoryBreakdown[sub.category] ??= {
+      annual: 0,
+      count: 0
+    };
+
     group.annual += cost;
     group.count++;
   }
+
   for (const group of Object.values(categoryBreakdown)) {
     group.monthly = monthlyINR(group.annual);
     group.annual /= 100;
@@ -183,20 +259,32 @@ const getUpcomingRenewals = asyncHandler(async (req, res) => {
 
   const now = new Date();
   now.setUTCHours(0, 0, 0, 0);
+
   const dayMs = 86400000;
   const future = new Date(now.getTime() + (days + 1) * dayMs);
 
   const subscriptions = await Subscription.find({
     user: userId,
     isActive: true,
-    nextRenewalDate: { $gte: now, $lt: future }
+    nextRenewalDate: {
+      $gte: now,
+      $lt: future
+    }
   }).sort({ nextRenewalDate: 1 });
 
   const renewals = subscriptions.map(sub => ({
     ...sub.toObject(),
-    monthlyEquivalent: getMonthlyEquivalent(sub.amount, sub.billingCycle),
-    annualEquivalent: getAnnualEquivalent(sub.amount, sub.billingCycle),
-    daysUntilRenewal: Math.floor((sub.nextRenewalDate - now) / dayMs)
+    monthlyEquivalent: getMonthlyEquivalent(
+      sub.amount,
+      sub.billingCycle
+    ),
+    annualEquivalent: getAnnualEquivalent(
+      sub.amount,
+      sub.billingCycle
+    ),
+    daysUntilRenewal: Math.floor(
+      (sub.nextRenewalDate - now) / dayMs
+    )
   }));
 
   res.json(renewals);
