@@ -6,7 +6,18 @@ Anurag Gupta · Frigga Cloud Labs · Software Developer Internship assessment
 
 SubTrack is a MERN application for tracking recurring expenses in Indian rupees. It brings monthly and yearly plans into one view, shows which categories account for the most spending and lists the next renewals.
 
-**Project status** — Local API and client integration tests passed. The frontend production bundle builds locally. No public deployment has been made. See [verification](#verification) and [remaining limitations](#remaining-limitations) before reproducing the assessment.
+## Live Deployment
+
+SubTrack is deployed and operational as a full-stack MERN application.
+
+- **Live Application:** https://sub-track-fawn.vercel.app
+- **Backend API:** https://subtrack-qx8m.onrender.com/api
+- **Health Check:** https://subtrack-qx8m.onrender.com/api/health
+- **GitHub Repository:** https://github.com/AnuragGupta2105/SubTrack
+
+The initial production deployment passed all eight manual functional checks. All nine automated backend test results passed after upgrading Mongoose. The backend production dependency audit reported zero vulnerabilities.
+
+Final regression verification of the upgraded production deployment remains pending.
 
 ## The problem
 
@@ -28,7 +39,7 @@ A yearly invoice and a monthly debit are hard to compare at a glance. A ₹1,200
 | Presentation | Recharts for spending charts, Lucide React for icons, React Hot Toast for feedback |
 | HTTP and session | Axios, React Context and protected routes |
 | API | Node.js, Express, CORS, dotenv, bcryptjs and JSON Web Tokens |
-| Persistence | MongoDB with Mongoose models and user-scoped queries |
+| Persistence | MongoDB Atlas with Mongoose 9.13.6 and user-scoped queries |
 | Verification | Node test runner, Supertest, Axios and a headless Chrome workflow |
 
 ```mermaid
@@ -206,15 +217,39 @@ During earlier development, a temporary DOM harness exercised the React forms, n
 
 Set `MONGOD_BINARY` to your local MongoDB executable if needed. The test helper defaults to MongoDB 8.3 on Windows and `mongod` on PATH elsewhere. For the browser workflow, set `CHROME_BIN` if Chrome is outside its default Windows location.
 
+## Security Improvements
+
+- Upgraded Mongoose from 8.24.15 to 9.13.6.
+- Updated password hashing and timestamp middleware for Mongoose 9 compatibility.
+- Replaced deprecated database update options.
+- Verified JWT authentication and user-specific data isolation.
+- All nine automated backend test results passed after the upgrade.
+- Backend production dependency audit reported zero vulnerabilities using `npm audit --omit=dev`.
+
+## Manual Production Testing
+
+| Test | Result |
+| --- | --- |
+| Account registration | Passed |
+| Login | Passed |
+| Create subscription | Passed |
+| Edit subscription | Passed |
+| Delete subscription | Passed |
+| Dashboard charts and calculations | Passed |
+| Data persistence after refresh | Passed |
+| Logout | Passed |
+
+These checks were completed on the initial production deployment.
+
 ## Deployment instructions
 
-These are proposed hosting steps. No Render, Vercel or live Atlas deployment was verified.
+The application has been deployed using Vercel, Render and MongoDB Atlas. The following instructions describe how to reproduce the deployment.
 
 ### Render API
 
 1. Prepare a dedicated MongoDB database, limited database user and network access for the service.
 2. Create a [Render Node web service](https://render.com/docs/web-services) with root directory `server`, build command `npm ci`, start command `npm start` and health path `/api/health`. Use Node 24 and let Render supply `PORT`.
-3. Set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET` and `CLIENT_ORIGIN` in the service settings. Reserve the frontend domain first. An example origin is `https://your-app.vercel.app`. A missing or malformed production origin prevents startup.
+3. Set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET` and `CLIENT_ORIGIN` in the service settings. Reserve the frontend domain first. An example origin is `https://sub-track-fawn.vercel.app`. A missing or malformed production origin prevents startup.
 4. Confirm the service connects to MongoDB and its HTTPS health endpoint returns 200. CORS controls browser access. JWT checks and ownership filters enforce access to private data.
 
 ### Vercel client
@@ -226,7 +261,7 @@ These are proposed hosting steps. No Render, Vercel or live Atlas deployment was
 
 ## Remaining limitations
 
-- Registry access was blocked in the Windows sandbox. The production build used locally cached packages. The client has no verified portable lockfile. An offline attempt omitted Linux dependencies, so that file was excluded. A current npm vulnerability audit is also outstanding.
+- Registry access was blocked in the Windows sandbox. The production build used locally cached packages. The client has no verified portable lockfile. An offline attempt omitted Linux dependencies, so that file was excluded. The backend production dependency audit now reports zero vulnerabilities. Frontend and development dependency security verification remains outstanding.
 - Chrome could not initialize its renderer in the sandbox. The elevated retry failed during Windows process setup. Responsive breakpoints and visual chart output still require browser verification.
 - JWTs expire after seven days. The client stores the token in sessionStorage, which is accessible to same-origin JavaScript. Sign-out removes the local copy without revoking the issued token. Passwords are never persisted by the client.
 - Spending represents recurring estimates based on entered subscriptions. Renewal dates are user-maintained. No payment history or bank transactions are imported.
