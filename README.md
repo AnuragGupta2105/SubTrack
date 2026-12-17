@@ -314,4 +314,52 @@ The independent checks below are observable code inspections or executed tests. 
 | Backend debugging, validation and automated testing | Traced broken validation calls, static routes intercepted by `/:id`, unsafe updates and date-boundary errors. Added isolated tests. | Ran negative input cases, preflight requests, spending assertions and renewals for today and the final included day. | All eight backend scenarios passed in the final local run. |
 | React frontend development and API integration | Built the account forms, protected navigation, subscription editor, dashboard, renewals and centralized Axios client. | Ran the Axios suite, a temporary DOM workflow and the production build. Attempted the Chrome workflow separately. | The service integration and build passed. Browser rendering remains unverified. |
 
+
+
+## CodeZero Development Evidence
+
+The following screenshots document the original project planning
+activities and subsequent implementation verification using CodeZero.
+
+### Repository Analysis and Planning
+
+![Repository Analysis](docs/codezero-evidence/01-repository-analysis.png)
+
+![Development Plan](docs/codezero-evidence/02-development-plan.png)
+
+### Architecture and Database Design
+
+![Project Architecture](docs/codezero-evidence/03-project-architecture.png)
+
+![Proposed Database Design](docs/codezero-evidence/04-database-design.png)
+
+### REST API Design
+
+![API Design](docs/codezero-evidence/05-api-design.png)
+
+### Technology Selection
+
+![Technology Stack](docs/codezero-evidence/06-technology-stack.png)
+
+### Implementation Plan and Approval
+
+![Plan Approval](docs/codezero-evidence/07-plan-approval.png)
+
+### Final Backend Review
+
+![Backend Review](docs/codezero-evidence/08-backend-review.png)
+
+### Automated Testing and Security Verification
+
+![Testing Verification](docs/codezero-evidence/09-testing-verification.png)
+
+### Final Frontend Review
+
+![Frontend Review](docs/codezero-evidence/10-frontend-review.png)
+
+The planning screenshots represent the original design proposal.
+The final implementation evolved through development,
+debugging, testing and deployment.
+
+
 The original OpenRouter session reached its daily free-request quota during backend development. Work resumed through Code0 with Codex after inspecting the existing files. Windows sandbox restrictions affected process startup, registry access and browser checks. Those constraints explain the outstanding verification items above.
