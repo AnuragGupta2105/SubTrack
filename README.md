@@ -315,6 +315,32 @@ The independent checks below are observable code inspections or executed tests. 
 | React frontend development and API integration | Built the account forms, protected navigation, subscription editor, dashboard, renewals and centralized Axios client. | Ran the Axios suite, a temporary DOM workflow and the production build. Attempted the Chrome workflow separately. | The service integration and build passed. Browser rendering remains unverified. |
 
 
+### Independent Verification
+
+CodeZero assisted with source code inspection, architecture review,
+authentication review and frontend integration analysis.
+
+During the final review, Windows sandbox restrictions prevented CodeZero
+from completing a fresh backend test run and dependency audit.
+
+The standard frontend build was also blocked by filesystem permissions.
+However, CodeZero successfully completed an in-memory production
+compilation, transforming all 2,507 modules.
+
+Independent verification was performed separately using the normal
+VS Code PowerShell terminal.
+
+#### Backend Verification
+
+![Backend Verification](docs/codezero-evidence/11-independent-backend-verification.png)
+
+#### Frontend Verification
+
+![Frontend Verification](docs/codezero-evidence/12-independent-frontend-verification.png)
+
+This approach distinguishes AI-assisted development from independently
+executed verification and transparently documents environment limitations.
+
 
 ## CodeZero Development Evidence
 
