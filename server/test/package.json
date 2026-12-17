@@ -1,0 +1,7 @@
+{
+  "name": "subtrack-api-tests",
+  "private": true,
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
+}

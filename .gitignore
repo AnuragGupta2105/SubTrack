@@ -6,3 +6,17 @@ dist/
 coverage/
 *.log
 .DS_Store
+build/
+.vercel/
+.vite/
+.cache/
+.idea/
+.vscode/
+Thumbs.db
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+~$*

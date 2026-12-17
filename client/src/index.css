@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background: #f6f8fa;
+    color: #132139;
+    font: 0.925rem/1.55 "Inter", "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: clamp(1.65rem, 3vw, 2.1rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.2 }
+  h2 { font-size: 1.14rem; letter-spacing: -.025em; font-weight: 650 }
+  strong, th { font-weight: 600 }
+  button, select { cursor: pointer }
+  button, a, input, textarea, select { transition: background-color .18s, box-shadow .18s, color .18s }
+  button:disabled { opacity: .6; cursor: wait }
+  :focus-visible { outline: 3px solid #10b981; outline-offset: 2px }
+  label { display: block; font-weight: 550; font-size: .9rem }
+  label > :is(input:not([type=checkbox]), select, textarea), label + div { margin-top: .4rem }
+  input:not([type=checkbox]), select, textarea {
+    width: 100%; min-width: 0; min-height: 44px; padding: .55rem .75rem;
+    font-weight: 400; background: white; border: 1px solid #ccd5df; border-radius: 10px;
+  }
+  input[type=checkbox] { accent-color: #047857; width: 18px; height: 18px }
+  input::placeholder { color: #64748b }
+  [role=alert] { color: #b42331 }
+  dialog {
+    margin: auto; width: min(92vw, 530px); max-height: 90dvh; border-radius: 20px;
+    padding: clamp(1rem, 4vw, 2rem); color: inherit; box-shadow: 0 24px 70px #02061726;
+  }
+  dialog::backdrop { background: #091424a8; backdrop-filter: blur(3px) }
+  body:has(dialog[open]) { overflow: hidden }
+  table { width: 100%; text-align: left }
+  th, td { padding: 1rem .5rem; border-bottom: 1px solid #edf0f4 }
+  th { font-size: .78rem; color: #536378 }
+  td:first-child { width: 35% }
+  tr:last-child td { border: none }
+  tbody tr:hover { background: #f8fafc }
+}
+@layer components {
+  .sidebar, .hero { background: #101c30 }
+  .sidebar { color: white; padding: 1rem 1.25rem }
+  .sidebar nav { display: flex; gap: .4rem }
+  .sidebar nav a {
+    display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; color: #c8d3e3;
+    border-radius: 11px; font-weight: 550;
+  }
+  .sidebar nav a:hover { background: #ffffff0c; color: white }
+  .sidebar nav .active { background: #11413f; color: #68ecc0 }
+  .card {
+    min-width: 0; background: white; border: 1px solid #e4e9ef; border-radius: 18px;
+    padding: clamp(1rem, 2vw, 1.5rem); box-shadow: 0 2px 4px #18294604;
+  }
+  .avatar {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+    background: #d1fae5; border-radius: 12px; color: #065f46; font-weight: 700;
+  }
+  .muted { font-size: .82rem; color: #58687e }
+  .badge { display: inline-flex; padding: .25rem .65rem; font-weight: 600; font-size: .76rem;
+    background: #edf2f7; color: #475569; border-radius: 99px }
+  .green { background: #ddf9ed; color: #046948 }
+  .red { background: #ffe4e6; color: #ac1235 }
+  .amber { background: #fff2d6; color: #984500 }
+  .blue { background: #e3f2ff; color: #1465ad }
+  .purple { background: #efedff; color: #6242ca }
+  .primary, .secondary, .danger, .icon {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 10px; padding: .7rem 1rem; font-weight: 600; min-height: 44px;
+  }
+  .primary { background: #047857; color: white; box-shadow: 0 2px 4px #0478571f }
+  .primary:hover { background: #065f46 }
+  .secondary { border: 1px solid #d7dfe7 }
+  .danger { background: #be123c; color: white }
+  .icon { color: #526177; padding: .6rem; width: 42px }
+  .secondary:hover, .icon:hover { background: #eef2f6 }
+  .link { color: #047857; font-weight: 600; white-space: nowrap }
+  .link:hover { text-decoration: underline }
+  .orbit, .orbit::before, .orbit span, .orbit i {
+    display: grid; place-items: center; border: 1px solid #ffffff24; border-radius: 100%;
+  }
+  .orbit { position: relative; width: 270px; height: 270px; margin: auto }
+  .orbit::before { content: ""; width: 185px; height: 185px; background: #ffffff04 }
+  .orbit span, .orbit i { position: absolute }
+  .orbit span { background: #34d399; color: #101c30; width: 96px; height: 96px; box-shadow: 0 0 0 14px #34d39918 }
+  .orbit i { background: #21344f; width: 52px; height: 52px; color: #92f4d0 }
+  .orbit i:nth-child(2) { top: 12px; left: 14px }
+  .orbit i:nth-child(3) { right: -20px; top: 74px }
+  .orbit i:last-child { bottom: -16px; left: 62px }
+}
+@media (min-width: 64rem) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 15rem; display: flex; flex-direction: column; padding-top: 2rem; overflow: auto }
+  .sidebar nav { flex-direction: column; margin-top: 3rem }
+}
+@media (width < 64rem) {
+  .sidebar nav {
+    position: fixed; inset: auto 0 0; z-index: 10; background: #101c30;
+    padding: .5rem .3rem calc(.5rem + env(safe-area-inset-bottom)); gap: 0;
+  }
+  .sidebar nav a { flex: 1; flex-direction: column; font-size: clamp(.64rem, 2.9vw, .8rem); gap: .2rem; padding: .45rem 0 }
+  .hero { min-height: 0 }
+  main:has(.hero) { grid-template-rows: auto 1fr }
+  input, select, textarea { font-size: 1rem }
+}
+@media (width < 44rem) {
+  .metric { padding: .9rem; font-size: .8rem }
+  .metric > div { flex-direction: column-reverse; align-items: start }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  table, tbody { display: block }
+  tr { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .9rem 0; gap: .6rem; border-bottom: 1px solid #e4e9ef }
+  tr:last-child { border: 0 }
+  td, td:first-child { padding: 0; border: none; width: auto }
+  td:nth-child(even) { text-align: right }
+  td:nth-child(3)::before { content: 'Renews '; color: #64748b }
+  td:last-child:nth-child(5) { grid-column: span 2 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog, .card { animation: enter .22s ease-out }
+  @keyframes enter { from { opacity: 0; transform: translateY(4px) } }
+}
