@@ -272,11 +272,12 @@ Use a demonstration account. Remove personal information, credentials and real s
 
 | View | Capture to include |
 | --- | --- |
-| Login and registration | Empty forms and a validation message |
-| Dashboard | Summary cards, category chart and cost comparison |
-| Subscriptions | Filters, status badges and editor |
-| Renewals | Due-today and upcoming entries |
-| Mobile | Compact subscription list and bottom navigation |
+| Login and registration | Empty forms and a validation message |<img width="1507" height="806" alt="image" src="https://github.com/user-attachments/assets/71d79442-2678-4887-bd41-a6e9b7fba126" /><img width="1906" height="870" alt="image" src="https://github.com/user-attachments/assets/498af642-f656-4edf-bfea-36d1916f58c0" />
+| Dashboard | Summary cards, category chart and cost comparison |<img width="1911" height="901" alt="image" src="https://github.com/user-attachments/assets/31279007-1121-444e-879a-d6f1ccdbbad0" />
+| Subscriptions | Filters, status badges and editor |<img width="1892" height="962" alt="image" src="https://github.com/user-attachments/assets/ed136cd8-267b-487e-b5d3-07ad3c9bfc12" />
+| Renewals | Due-today and upcoming entries |<img width="1912" height="913" alt="image" src="https://github.com/user-attachments/assets/f612bd46-f501-4900-a7fe-927490c20923" />
+| Mobile | Compact subscription list and bottom navigation |<img width="445" height="817" alt="image" src="https://github.com/user-attachments/assets/9fb22584-863d-4c37-8154-747aeebe247a" />
+
 
 ## Code0 development experience
 
